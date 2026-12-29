@@ -36,7 +36,7 @@ def create_item(item: ItemCreate, db: Session = Depends(get_db), user=Depends(ge
     return db_item
 
 @router.get("/items/", response_model=List[ItemOut])
-def read_items(db: Session = Depends(get_db), user=Depends(get_current_user)):
+def read_items(db: Session = Depends(get_db)):
     return db.query(Item).all()
 
 @router.get("/items/{item_id}", response_model=ItemOut)
